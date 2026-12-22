@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fox Territory &mdash; Data Deletion Request</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 34rem; margin: 2rem auto; padding: 0 1rem; color: #1f2a22; background: #f6f2e8; }
+  input, button { font: inherit; padding: .7rem; width: 100%; box-sizing: border-box; margin-top: .5rem; }
+  button { background: #27543f; color: #fff; border: 0; border-radius: .5rem; }
+  output { display: block; margin-top: 1rem; font-weight: 600; }
+</style>
+
+<p>Fox Territory by <strong>Endangkadarisman</strong>. Fox Territory has no sign-in, so there is no login account to close. When you open the Daily ranking, the app creates an <strong>anonymous online identity</strong> for you. This page deletes that identity and your ranking data. No account or sign-in is needed here.</p>
+<p>Fox Territory by <strong>Endangkadarisman</strong>. No account or sign-in is needed here.</p>
+
+<h2>With your deletion code</h2>
+<p>In the app: <em>Settings &rarr; Copy deletion code</em>. Deletion is immediate
+and permanent. It removes your anonymous online identity, your fox name and all
+your ranking results.</p>
+<form id="form">
+  <label for="code">Deletion code</label>
+  <input id="code" required autocomplete="off" spellcheck="false">
+  <button>Delete my online data</button>
+  <output id="result" role="status"></output>
+</form>
+
+<h2>Without a code</h2>
+<p>If you still have the app, use <em>Settings &rarr; Delete My Online Data</em>.
+If you uninstalled it, email <a href="mailto:sitimardianah0908@gmail.com">sitimardianah0908@gmail.com</a> with your fox name
+(for example "Fern Fox 4821") and the days you played. We answer as soon as we reasonably can.
+We cannot delete an entry we cannot reasonably tell is yours.</p>
+
+<h2>What is kept</h2>
+<p>Nothing from the ranking is kept by us after deletion. Server logs and backups
+held by our host, Supabase, expire on their own schedule. Puzzle progress stored
+on your phone is not online; uninstalling removes it. Data collected by Google's
+advertising service is managed by Google: reset or delete your advertising ID in
+Android settings.</p>
+
+<script>
+// Fill in before publishing. The publishable key is safe to show; never put a
+// service or secret key here.
+const URL_ = 'https://oeyzpvyfrbyqqgnotmmy.supabase.co';
+const KEY = 'sb_publishable_feoogisPTu2mbT3fXcyN-g_QIVG6Nf6';
+
+document.getElementById('form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const out = document.getElementById('result');
+  out.textContent = 'Deleting...';
+  try {
+    const response = await fetch(URL_ + '/rest/v1/rpc/fox_delete_by_code', {
+      method: 'POST',
+      headers: { apikey: KEY, 'content-type': 'application/json' },
+      body: JSON.stringify({ p_code: document.getElementById('code').value }),
+    });
+    if (!response.ok) throw new Error();
+    out.textContent = (await response.json())
+      ? 'Deleted. Your online data is gone.'
+      : 'No data matches that code. It may already be deleted.';
+  } catch {
+    out.textContent = 'Could not reach the server. Try again later.';
+  }
+});
+</script>
+</html>
